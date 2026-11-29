@@ -2,10 +2,22 @@
 #include <algorithm>
 
 bool solution(MatrixOfDoubles &in, MatrixOfDoubles &out) {
+  constexpr const int kTileSize{64};
+
   int size = in.size();
-  for (int i = 0; i < size; i++) {
-    for (int j = 0; j < size; j++) {
-      out[i][j] = in[j][i];
+  // for (int i = 0; i < size; i++) {
+  //   for (int j = 0; j < size; j++) {
+  //     out[i][j] = in[j][i];
+  //   }
+  // }
+  static constexpr int TILE_SIZE = 16;
+  for (int i = 0; i < size; i += TILE_SIZE) {
+    for (int j = 0; j < size; j += TILE_SIZE) {
+      for (int k = i; k < std::min(i + TILE_SIZE, size); k++) {
+        for (int l = j; l < std::min(j + TILE_SIZE, size); l++) {
+          out[k][l] = in[l][k];
+        }
+      }
     }
   }
   return out[0][size - 1];
