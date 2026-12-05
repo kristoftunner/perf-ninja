@@ -2,6 +2,8 @@
 
 static std::size_t mapToBucket(std::size_t v) {
                               //   size of a bucket
+  static std::array<size_t, 100>{};
+  for(int i{0}; i)
   if      (v < 13)  return 0; //   13
   else if (v < 29)  return 1; //   16
   else if (v < 41)  return 2; //   12
