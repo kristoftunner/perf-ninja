@@ -1,5 +1,21 @@
 ## Memory Alignment
 
+Load Average: 0.28, 0.07, 0.04
+-------------------------------------------------------
+Benchmark             Time             CPU   Iterations
+-------------------------------------------------------
+bench1/_63         24.0 us         23.2 us        30369
+bench1/_64         18.5 us         17.8 us        47062
+bench1/_65         20.6 us         19.8 us        36793
+bench1/_128         149 us          143 us         4760
+bench1/_256        1427 us         1376 us          540
+bench1/_511       14015 us        13522 us           52
+bench1/_512       11526 us        11122 us           52
+bench1/_513       14900 us        14377 us           50
+bench1/_1024      98605 us        95288 us            6
+[ perf record: Woken up 97 times to write data ]
+[ perf record: Captured and wrote 26.726 MB perf.data (222070 samples) ]
+
 *Yes, it is matrix multiplication... again*
 
 Contrary to what some people believe or may have heard somewhere, memory alignment is still required in some cases to achieve optimal performance. This lab assignment is one such case. First, a little introduction.

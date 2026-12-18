@@ -9,7 +9,8 @@
 // In other words, it defines how many elements are in each row.
 // hint: you need to allocate dummy columns to achieve proper data alignment.
 int n_columns(int N) {  
-  return N;
+  int padding = CACHELINE_SIZE - N * sizeof(float) % CACHELINE_SIZE;
+  return N + padding / sizeof(float);
 }
 // ******************************************
 

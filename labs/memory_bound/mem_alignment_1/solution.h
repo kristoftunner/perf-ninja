@@ -15,20 +15,6 @@
   #define RESTRICT __restrict__
 #endif
 
-template <typename T>
-class CacheLineAlignedAllocator {
-public:
-  using value_type = T;
-  static std::align_val_t constexpr ALIGNMENT{CACHELINE_SIZE};
-  [[nodiscard]] T* allocate(std::size_t N) {
-    return reinterpret_cast<T*>(::operator new[](N * sizeof(T), ALIGNMENT));
-  }
-  void deallocate(T* allocPtr, [[maybe_unused]] std::size_t N) {
-    ::operator delete[](allocPtr, ALIGNMENT);
-  }
-};
-template<typename T> 
-using AlignedVector = std::vector<T, CacheLineAlignedAllocator<T> >;
 
 // ******************************************
 // Change this place
